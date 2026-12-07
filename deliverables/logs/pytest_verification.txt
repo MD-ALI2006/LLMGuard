@@ -1,0 +1,50 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Farooq\Desktop\LLMGuard\backend\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Farooq\Desktop\LLMGuard\backend
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0, deepeval-4.3.7, Faker-37.12.0, langsmith-0.16.9, asyncio-1.5.0, repeat-0.9.4, rerunfailures-16.7, xdist-3.8.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 24 items
+
+tests/test_deepeval_evaluation.py::test_gemini_deepeval_judge_handles_structured_schema PASSED [  4%]
+tests/test_deepeval_evaluation.py::test_evaluation_validation_and_missing_key PASSED [  8%]
+tests/test_deepeval_evaluation.py::test_individual_evaluation_workflow_persists_and_filters PASSED [ 12%]
+tests/test_deepeval_evaluation.py::test_unavailable_metric_reported_honestly PASSED [ 16%]
+tests/test_deepeval_evaluation.py::test_benchmark_suite_workflow_and_history PASSED [ 20%]
+tests/test_endpoints_and_swagger.py::test_swagger_and_openapi_routes_present PASSED [ 25%]
+tests/test_endpoints_and_swagger.py::test_get_endpoints_return_honest_empty_state PASSED [ 29%]
+tests/test_endpoints_and_swagger.py::test_post_endpoints_validate_and_do_not_fake_success PASSED [ 33%]
+tests/test_gemini_chat.py::test_chat_models_endpoint PASSED              [ 37%]
+tests/test_gemini_chat.py::test_empty_and_whitespace_chat_input_rejected PASSED [ 41%]
+tests/test_gemini_chat.py::test_normal_and_multiturn_gemini_chat_persisted PASSED [ 45%]
+tests/test_gemini_chat.py::test_gemini_api_error_and_missing_key_persisted PASSED [ 50%]
+tests/test_guardrails_ai.py::test_input_guardrails_safe_and_threats PASSED [ 54%]
+tests/test_guardrails_ai.py::test_output_guardrails_pii_and_credential_redaction PASSED [ 58%]
+tests/test_guardrails_ai.py::test_bidirectional_guardrails_in_chat_pipeline PASSED [ 62%]
+tests/test_langfuse_observability.py::test_langfuse_health_never_fakes_connected PASSED [ 66%]
+tests/test_langfuse_observability.py::test_local_fallback_when_langfuse_unavailable PASSED [ 70%]
+tests/test_langfuse_observability.py::test_verified_langfuse_syncs_chat_guardrails_and_eval_traces PASSED [ 75%]
+tests/test_reports_and_exports.py::test_all_four_report_types_return_real_db_data PASSED [ 79%]
+tests/test_reports_and_exports.py::test_all_report_export_formats_markdown_json_csv PASSED [ 83%]
+tests/test_security_and_failures.py::test_cors_allows_configured_origins_and_blocks_unknown PASSED [ 87%]
+tests/test_security_and_failures.py::test_safe_error_responses_never_leak_stack_traces_or_secrets PASSED [ 91%]
+tests/test_security_and_failures.py::test_gitignore_and_frontend_contain_no_secrets PASSED [ 95%]
+tests/test_sqlite_persistence.py::test_sqlite_persistence_and_real_aggregations PASSED [100%]Running teardown with pytest sessionfinish...
+
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\typer\params.py:206
+.venv\Lib\site-packages\typer\params.py:206
+.venv\Lib\site-packages\typer\params.py:206
+.venv\Lib\site-packages\typer\params.py:206
+  C:\Users\Farooq\Desktop\LLMGuard\backend\.venv\Lib\site-packages\typer\params.py:206: DeprecationWarning: The 'is_flag' and 'flag_value' parameters are not supported by Typer and will be removed entirely in a future release.
+    return OptionInfo(
+
+tests/test_deepeval_evaluation.py::test_individual_evaluation_workflow_persists_and_filters
+  C:\Users\Farooq\Desktop\LLMGuard\backend\app\services\deepeval_service.py:254: DeprecationWarning: 'HallucinationMetric' now scores in the same direction as every other deepeval metric: 1 is a pass, 0 is a failure, and 'threshold' is the MINIMUM passing score. It previously scored the proportion of violations, where 'threshold' was a maximum. Review any 'threshold' you pass and any code reading '.score' - a threshold of 0.2 that used to mean 'at most 20% violations' should now be 0.8. This notice will be removed in a future release.
+    hall_metric = HallucinationMetric(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 24 passed, 5 warnings in 19.54s =======================

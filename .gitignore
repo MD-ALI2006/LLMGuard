@@ -1,0 +1,36 @@
+# Environment files (never commit real secrets)
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env
+
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# SQLite databases & local runtime data
+*.db
+*.sqlite
+*.sqlite3
+backend/data/*.db
+
+# Node.js / Vite frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# Local tool data
+.deepeval/
+.vscode/
